@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Menu</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr; /* 3 bandes égales : 0-33, 33-66, 66-100 */
+    font-family: system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+  }
+  .band { min-height: 0; width: 100%; margin: 0; }
+  /* Bande 1 : lien qui remplit toute la bande */
+  .link {
+    display: flex; align-items: center; justify-content: center;
+    background: #1e5aa8; color: #fff;
+    font-size: 8vw; font-weight: 700; text-decoration: underline;
+  }
+  /* Bande 2 : image, centre de la bande toujours sur l'image */
+  .img {
+    display: block; height: 100%;
+    object-fit: contain; background: #222;
+  }
+  /* Bande 3 : texte simple, sans lien */
+  .text {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5vw; text-align: center;
+    background: #f4f1e8; color: #222; font-size: 5vw;
+  }
+</style>
+</head>
+<body>
+  <a class="band link" id="zone-link" href="nav/a/">Lien vers Nav A</a>
+  <img class="band img" id="zone-image" src="assets/image.png" alt="Image de test">
+  <p class="band text" id="zone-text">Texte simple sans lien. Un appui long ici doit proposer la sélection du texte.</p>
+</body>
+</html>

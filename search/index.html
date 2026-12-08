@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; justify-content: space-around;
+    padding: 4vh 6vw;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 5vw; line-height: 1.4;
+    background: #fff; color: #222;
+  }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+  <!-- Contrat : la phrase cherchée apparaît exactement 3 fois dans la page (voir README). -->
+  <p>Premier paragraphe. Ici se trouve la première occurrence : needle phrase.</p>
+  <p>Deuxième paragraphe, au milieu de la page, avec la deuxième occurrence : needle phrase.</p>
+  <p>Troisième paragraphe. Et voici la dernière occurrence : needle phrase.</p>
+</body>
+</html>

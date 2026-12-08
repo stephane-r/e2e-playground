@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #fafafa; color: #222;
+    touch-action: manipulation;
+  }
+  /* Tiers haut (0-33 vh) : le champ est centré verticalement, ~6.7-26.7 vh */
+  form {
+    height: 33.333vh; height: 33.333dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5vw;
+  }
+  input {
+    width: 100%; height: 20vh; height: 20dvh;
+    font-size: 6vw; padding: 0 3vw;
+    border: 3px solid #1e5aa8; border-radius: 2vw;
+    background: #fff; color: #000;
+  }
+  .hint { margin: 0; padding: 0 5vw; font-size: 4.5vw; text-align: center; }
+  #result { margin-top: 5vh; font-size: 7vw; font-weight: 700; word-break: break-all; }
+</style>
+</head>
+<body>
+  <form id="form" autocomplete="off">
+    <input id="field" type="text" name="q"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+           enterkeyhint="done" aria-label="Nouveau titre de la page">
+  </form>
+  <p class="hint">Tapez un texte puis Entrée : il devient le titre de la page.</p>
+  <p class="hint" id="result"></p>
+<script>
+  var form = document.getElementById('form');
+  var field = document.getElementById('field');
+  var result = document.getElementById('result');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.title = field.value;
+    result.textContent = field.value;
+  });
+</script>
+</body>
+</html>
