@@ -26,19 +26,22 @@
     display: block; height: 100%;
     object-fit: contain; background: #222;
   }
-  /* Bande 3 : texte simple, sans lien, collé en haut.
-     Le centre de la bande (50 %, 83 %) doit rester VIDE : un appui long sur un mot
-     ouvre le menu de sélection de texte au lieu du menu de la page. */
+  /* Bande 3 : zone de page "vide", texte court collé en haut.
+     L'appui long en (50 %, 83 %) doit ouvrir le menu de la page (print, select-all).
+     Un appui long dans un bloc de texte, même sur du blanc, sélectionne le mot le
+     plus proche (menu de sélection) : le texte est donc dans son propre <p>, et la
+     bande est non sélectionnable. */
   .text {
-    display: flex; align-items: flex-start; justify-content: center;
-    padding: 2vh 5vw 0; text-align: center;
-    background: #f4f1e8; color: #222; font-size: 4vw;
+    display: flex; flex-direction: column; align-items: center;
+    background: #f4f1e8; color: #222;
+    -webkit-user-select: none; user-select: none;
   }
+  .text p { margin: 0; padding: 2vh 5vw 0; text-align: center; font-size: 4vw; }
 </style>
 </head>
 <body>
   <a class="band link" id="zone-link" href="nav/a/">Lien vers Nav A</a>
   <img class="band img" id="zone-image" src="assets/image.png" alt="Image de test">
-  <p class="band text" id="zone-text">Texte simple sans lien. Le centre de cette bande reste vide.</p>
+  <div class="band text" id="zone-text"><p>Texte simple sans lien. Le centre de cette bande reste vide.</p></div>
 </body>
 </html>
