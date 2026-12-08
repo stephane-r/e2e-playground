@@ -26,17 +26,19 @@
     display: block; height: 100%;
     object-fit: contain; background: #222;
   }
-  /* Bande 3 : texte simple, sans lien */
+  /* Bande 3 : texte simple, sans lien, collé en haut.
+     Le centre de la bande (50 %, 83 %) doit rester VIDE : un appui long sur un mot
+     ouvre le menu de sélection de texte au lieu du menu de la page. */
   .text {
-    display: flex; align-items: center; justify-content: center;
-    padding: 0 5vw; text-align: center;
-    background: #f4f1e8; color: #222; font-size: 5vw;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 2vh 5vw 0; text-align: center;
+    background: #f4f1e8; color: #222; font-size: 4vw;
   }
 </style>
 </head>
 <body>
   <a class="band link" id="zone-link" href="nav/a/">Lien vers Nav A</a>
   <img class="band img" id="zone-image" src="assets/image.png" alt="Image de test">
-  <p class="band text" id="zone-text">Texte simple sans lien. Un appui long ici doit proposer la sélection du texte.</p>
+  <p class="band text" id="zone-text">Texte simple sans lien. Le centre de cette bande reste vide.</p>
 </body>
 </html>

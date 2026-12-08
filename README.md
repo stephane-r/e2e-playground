@@ -32,10 +32,14 @@ Flows : **context-menu**, **favorite**, **certificate**
 | ------------- | ------------------------------ | ---------------- | ------------------------------------------------------- | --------------------------------------------- |
 | `#zone-link`  | 0 – 33,3 vh, pleine largeur    | **(50 %, 16 %)** | `<a href="nav/a/">` remplissant la bande                | open-link, copy-link (+ open-link-in-new-tab) |
 | `#zone-image` | 33,3 – 66,6 vh, pleine largeur | **(50 %, 50 %)** | `<img src="assets/image.png">` en `object-fit: contain` | copy, copy-image-url, save-image              |
-| `#zone-text`  | 66,6 – 100 vh, pleine largeur  | **(50 %, 83 %)** | `<p>` de texte simple, sans lien                        | print, select-all                             |
+| `#zone-text`  | 66,6 – 100 vh, pleine largeur  | **(50 %, 83 %)** | zone vide de la bande ; le texte est en haut, ne pas taper dessus | print, select-all                             |
 
 L'image est en `contain` : son centre est toujours au centre de la bande, quel que soit le ratio de l'écran.
 Les marges de la bande (letterbox) ne sont **pas** sur l'image : ne pas taper près des bords gauche/droit.
+
+Le texte de `#zone-text` est collé en haut de sa bande et son centre reste vide : un appui long sur un mot ouvre
+le menu de sélection de texte de Chrome, alors que le flow attend le menu de la page (Imprimer / Tout sélectionner).
+Ne pas recentrer ni allonger ce texte.
 
 ### `/form/` — saisie · titre initial `Form`
 
