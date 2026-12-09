@@ -96,7 +96,7 @@ On entre dans la séquence depuis `/` (bande du haut) ou directement par l'URL `
 
 ### `/dialogs/` — dialogs JS · titre initial `Dialogs`
 
-Flow : à venir
+Flow : **dialogs**
 
 | Zone            | Étendue                        | Point d'appui    | Dialog ouvert                                     | Titre après réponse                          |
 | --------------- | ------------------------------ | ---------------- | ------------------------------------------------- | -------------------------------------------- |
@@ -109,7 +109,7 @@ et s'affiche aussi dans la bande. Les textes des dialogs servent aux assertions 
 
 ### `/new-tab/` — nouvel onglet · titre `New Tab`
 
-Flow : à venir
+Flow : **new-tab**
 
 | Zone                | Étendue                      | Point d'appui    | Élément                                    | Ouvre dans un nouvel onglet |
 | ------------------- | ---------------------------- | ---------------- | ------------------------------------------ | --------------------------- |
@@ -122,13 +122,13 @@ Les deux chemins sont distincts côté navigateur distant (lien `target="_blank"
 
 | Flow                                | Page(s)                         | Dépend de                                                           |
 | ----------------------------------- | ------------------------------- | ------------------------------------------------------------------- |
-| context-menu, favorite, certificate | `/`                             | 3 bandes égales, centres (50, 16), (50, 50), (50, 83)               |
+| context-menu, favorite, certificate | `/`, `/nav/a/`                  | 3 bandes égales, centres (50, 16), (50, 50), (50, 83) ; titre `Nav A` (onglet ouvert par le lien) |
 | form-fields                         | `/form/`                        | champ à (50, 16), titre = valeur saisie après Entrée                |
 | search-in-page                      | `/search/`                      | `needle phrase` × 3                                                 |
 | download-upload                     | `/upload/`, `/download/`        | input fichier plein écran à (50, 50) ; image plein écran à (50, 50) |
 | navigation                          | `/nav/a/`, `/nav/b/`, `/nav/c/` | titres `Nav A/B/C`, lien plein écran vers la suivante               |
-| à venir (dialogs JS)                | `/dialogs/`                     | 3 bandes à (50, 16), (50, 50), (50, 83) ; textes des dialogs ; titre = résultat |
-| à venir (nouvel onglet)             | `/new-tab/`, `/nav/b/`, `/nav/c/` | 2 bandes à (50, 25), (50, 75) ; titres `Nav B` / `Nav C`          |
+| dialogs                             | `/dialogs/`                     | 3 bandes à (50, 16), (50, 50), (50, 83) ; textes des dialogs ; titre = résultat |
+| new-tab                             | `/new-tab/`, `/nav/b/`, `/nav/c/` | 2 bandes à (50, 25), (50, 75) ; titres `Nav B` / `Nav C`          |
 
 ## Arborescence
 
