@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr; /* 3 bandes égales : 0-33, 33-66, 66-100 */
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #fafafa; color: #222;
+    touch-action: manipulation;
+  }
+  /* Chaque bande : un champ de 20 vh de haut, centré, sur 90 vw */
+  form { min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 0 5vw; }
+  select, input {
+    width: 100%; height: 20vh; height: 20dvh;
+    font-size: 6vw; padding: 0 3vw;
+    border: 3px solid #1e5aa8; border-radius: 2vw;
+    background: #fff; color: #000;
+  }
+</style>
+</head>
+<body>
+  <form id="form-select"><select id="field-select" aria-label="Fruit">
+    <option value="">Choisir un fruit</option>
+    <option>Apple</option>
+    <option>Banana</option>
+    <option>Cherry</option>
+  </select></form>
+  <form id="form-number"><input id="field-number" type="number" inputmode="numeric"
+    enterkeyhint="done" placeholder="Nombre" aria-label="Nombre"></form>
+  <form id="form-password" autocomplete="off"><input id="field-password" type="password"
+    autocomplete="new-password" enterkeyhint="done" placeholder="Mot de passe" aria-label="Mot de passe"></form>
+<script>
+  // Le titre cumule les saisies, dans l'ordre des champs (un seul relevé suffit
+  // à les vérifier toutes) : "Select: Cherry · Number: 42 · Password: 6 chars".
+  // Le mot de passe n'est jamais recopié : seule sa longueur l'est.
+  var values = {};
+  function update() {
+    var parts = [];
+    if (values.select) parts.push('Select: ' + values.select);
+    if (values.number) parts.push('Number: ' + values.number);
+    if (values.password !== undefined) parts.push('Password: ' + values.password + ' chars');
+    document.title = parts.length ? parts.join(' · ') : 'Fields';
+  }
+  var select = document.getElementById('field-select');
+  select.addEventListener('change', function () {
+    values.select = select.value;
+    update();
+  });
+  function onSubmit(formId, fieldId, key, read) {
+    document.getElementById(formId).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var field = document.getElementById(fieldId);
+      values[key] = read(field.value);
+      update();
+      field.blur();
+    });
+  }
+  onSubmit('form-number', 'field-number', 'number', function (v) { return v; });
+  onSubmit('form-password', 'field-password', 'password', function (v) { return v.length; });
+</script>
+</body>
+</html>
