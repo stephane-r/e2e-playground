@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll: top · load 1</title>
+<style>
+  /* Seule page qui défile : 6 écrans de haut. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+  section {
+    height: 100vh; height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25vw; font-weight: 800;
+    -webkit-user-select: none; user-select: none;
+  }
+  section:nth-child(odd) { background: #1e5aa8; }
+  section:nth-child(even) { background: #2e7d32; }
+  #load { position: fixed; top: 2vh; left: 0; right: 0; text-align: center; font-size: 5vw; color: #fff; }
+</style>
+</head>
+<body>
+  <section id="top">1</section>
+  <section>2</section>
+  <section>3</section>
+  <section>4</section>
+  <section>5</section>
+  <section id="bottom">6</section>
+  <div id="load"></div>
+<script>
+  // Le titre donne la position (haut / bas) et le nombre de chargements de la
+  // page dans cet onglet : un pull-to-refresh le fait passer à 2.
+  var loads = Number(sessionStorage.getItem('loads') || 0) + 1;
+  sessionStorage.setItem('loads', String(loads));
+  document.getElementById('load').textContent = 'load ' + loads;
+  var position = 'top';
+  function update() {
+    document.title = 'Scroll: ' + position + ' · load ' + loads;
+  }
+  update();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.9) {
+        position = entry.target.id;
+        update();
+      }
+    });
+  }, { threshold: [0.9] });
+  observer.observe(document.getElementById('top'));
+  observer.observe(document.getElementById('bottom'));
+</script>
+</body>
+</html>

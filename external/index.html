@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr; /* 2 bandes égales : 0-50, 50-100 */
+    font-family: system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+  }
+  a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-size: 8vw; font-weight: 700; text-decoration: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  #zone-tel { background: #2e7d32; }
+  #zone-mailto { background: #1e5aa8; }
+  .target { font-size: 5vw; font-weight: 400; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <a id="zone-tel" href="tel:+33123456789">tel:<span class="target">+33 1 23 45 67 89</span></a>
+  <a id="zone-mailto" href="mailto:e2e@example.com?subject=e2e-playground">mailto:<span class="target">e2e@example.com</span></a>
+</body>
+</html>

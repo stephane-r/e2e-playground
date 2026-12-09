@@ -118,6 +118,61 @@ Flow : **new-tab**
 
 Les deux chemins sont distincts côté navigateur distant (lien `target="_blank"` / popup `window.open`), d'où deux zones.
 
+### `/scroll/` — scroll et pull-to-refresh · titre `Scroll: <position> · load <n>`
+
+Flow : **scroll**
+
+**Seule page qui défile** (exception à la règle `overflow: hidden`) : 6 sections de 100 vh, numérotées 1 à 6.
+
+| Élément    | Rôle                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------- |
+| `#top`     | section 1 ; visible à ≥ 90 % → position `top`                                                 |
+| `#bottom`  | section 6 ; visible à ≥ 90 % → position `bottom`                                              |
+| `load <n>` | nombre de chargements de la page dans l'onglet (`sessionStorage`), affiché aussi en haut fixe |
+
+Titre initial : `Scroll: top · load 1`. Après un scroll jusqu'en bas : `Scroll: bottom · load 1`.
+Un rechargement (pull-to-refresh) incrémente `load` : `Scroll: top · load 2`.
+
+### `/fields/` — types de champ · titre initial `Fields`
+
+Flow : **fields**
+
+| Zone              | Étendue                                     | Point d'appui    | Champ                                        | Partie du titre       |
+| ----------------- | ------------------------------------------- | ---------------- | -------------------------------------------- | --------------------- |
+| `#field-select`   | 6,7 – 26,7 vh (20 vh, centré dans le tiers) | **(50 %, 16 %)** | `<select>` : Apple, Banana, Cherry           | `Select: <option>`    |
+| `#field-number`   | 40 – 60 vh                                  | **(50 %, 50 %)** | `<input type="number">`, validé par Entrée   | `Number: <valeur>`    |
+| `#field-password` | 73,3 – 93,3 vh                              | **(50 %, 83 %)** | `<input type="password">`, validé par Entrée | `Password: <n> chars` |
+
+Le titre cumule les champs remplis, dans cet ordre et séparés par ` · ` : `Select: Cherry · Number: 42 · Password: 6 chars`.
+Un seul relevé dans le panneau de debug vérifie donc les trois. Le mot de passe n'est jamais recopié dans la page : seule sa longueur l'est.
+
+### `/external/` — liens vers une appli externe · titre `External`
+
+Flow : **external-links**
+
+| Zone           | Étendue                     | Point d'appui    | Lien                                         |
+| -------------- | --------------------------- | ---------------- | -------------------------------------------- |
+| `#zone-tel`    | 0 – 50 vh, pleine largeur   | **(50 %, 25 %)** | `tel:+33123456789`                           |
+| `#zone-mailto` | 50 – 100 vh, pleine largeur | **(50 %, 75 %)** | `mailto:e2e@example.com?subject=e2e-playground` |
+
+### `/audio/` — son · titre `Audio: stopped` / `Audio: playing`
+
+Flow : **audio**
+
+| Zone          | Étendue       | Point d'appui    | Élément                                                                    |
+| ------------- | ------------- | ---------------- | -------------------------------------------------------------------------- |
+| `#zone-audio` | toute la page | **(50 %, 50 %)** | `<button>` : un tap démarre un son de 440 Hz (WebAudio), un autre l'arrête |
+
+Le son est généré dans la page (aucun fichier média). Pendant la lecture, la couleur de fond change en continu.
+
+### `/file/` — lien de téléchargement · titre `File`
+
+Flow : **download-link**
+
+| Zone             | Étendue       | Point d'appui    | Élément                                                          |
+| ---------------- | ------------- | ---------------- | ---------------------------------------------------------------- |
+| `#zone-download` | toute la page | **(50 %, 50 %)** | `<a href="../assets/sample.txt" download="sample.txt">`         |
+
 ## Récapitulatif des dépendances
 
 | Flow                                | Page(s)                         | Dépend de                                                           |
@@ -129,6 +184,11 @@ Les deux chemins sont distincts côté navigateur distant (lien `target="_blank"
 | navigation                          | `/nav/a/`, `/nav/b/`, `/nav/c/` | titres `Nav A/B/C`, lien plein écran vers la suivante               |
 | dialogs                             | `/dialogs/`                     | 3 bandes à (50, 16), (50, 50), (50, 83) ; textes des dialogs ; titre = résultat |
 | new-tab                             | `/new-tab/`, `/nav/b/`, `/nav/c/` | 2 bandes à (50, 25), (50, 75) ; titres `Nav B` / `Nav C`          |
+| scroll                              | `/scroll/`                      | titres `Scroll: top/bottom · load <n>`                              |
+| fields                              | `/fields/`                      | champs à (50, 16), (50, 50), (50, 83) ; options du select ; titres  |
+| external-links                      | `/external/`                    | liens `tel:` à (50, 25) et `mailto:` à (50, 75)                     |
+| audio                               | `/audio/`                       | bouton plein écran à (50, 50) ; titres `Audio: playing/stopped`     |
+| download-link                       | `/file/`                        | lien plein écran à (50, 50) ; nom `sample.txt`                      |
 
 ## Arborescence
 
@@ -142,7 +202,13 @@ e2e-playground/
 ├── nav/{a,b,c}/index.html
 ├── dialogs/index.html  # /dialogs/    alert / confirm / prompt
 ├── new-tab/index.html  # /new-tab/    target="_blank" / window.open
+├── scroll/index.html   # /scroll/     scroll et pull-to-refresh (page longue)
+├── fields/index.html   # /fields/     select, number, password
+├── external/index.html # /external/   liens tel: / mailto:
+├── audio/index.html    # /audio/      son généré (WebAudio)
+├── file/index.html     # /file/       lien download
 ├── assets/image.png    # 800×600, 4 quadrants colorés + disque central
+├── assets/sample.txt   # petit fichier texte téléchargé par /file/
 ├── .github/workflows/deploy.yml  # déploiement GitHub Pages
 └── README.md           # ce contrat
 ```
@@ -166,8 +232,5 @@ python3 -m http.server 8000
 
 ## Pour plus tard (couverture)
 
-- page longue pour le scroll et le pull-to-refresh ;
-- types de champ variés (email, number, password, `<select>`) ;
-- liens `mailto:` / `tel:` vers une appli externe ;
-- vidéo avec son ;
-- `/download/` : lien `download` vers un petit fichier (.txt ou .pdf).
+- champ `type="email"` ;
+- vraie vidéo (`<video>`) : `/audio/` ne couvre que le son et une image qui change.

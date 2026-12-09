@@ -1,0 +1,2 @@
+e2e-playground sample file.
+Downloaded through a link with the download attribute.
