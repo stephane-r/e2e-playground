@@ -94,6 +94,30 @@ Flow : **navigation**
 
 On entre dans la séquence depuis `/` (bande du haut) ou directement par l'URL `/nav/a/`.
 
+### `/dialogs/` — dialogs JS · titre initial `Dialogs`
+
+Flow : à venir
+
+| Zone            | Étendue                        | Point d'appui    | Dialog ouvert                                     | Titre après réponse                          |
+| --------------- | ------------------------------ | ---------------- | ------------------------------------------------- | -------------------------------------------- |
+| `#zone-alert`   | 0 – 33,3 vh, pleine largeur    | **(50 %, 16 %)** | `alert('Alert from playground')`                  | `Alert: closed`                              |
+| `#zone-confirm` | 33,3 – 66,6 vh, pleine largeur | **(50 %, 50 %)** | `confirm('Confirm from playground?')`             | `Confirm: true` / `Confirm: false`           |
+| `#zone-prompt`  | 66,6 – 100 vh, pleine largeur  | **(50 %, 83 %)** | `prompt('Prompt from playground', 'default')`     | `Prompt: <valeur saisie>` / `Prompt: cancelled` |
+
+Chaque bande est un `<button>` qui la remplit. Le résultat devient le titre de la page (vérifiable dans le panneau de debug)
+et s'affiche aussi dans la bande. Les textes des dialogs servent aux assertions : ne pas les modifier.
+
+### `/new-tab/` — nouvel onglet · titre `New Tab`
+
+Flow : à venir
+
+| Zone                | Étendue                      | Point d'appui    | Élément                                    | Ouvre dans un nouvel onglet |
+| ------------------- | ---------------------------- | ---------------- | ------------------------------------------ | --------------------------- |
+| `#zone-blank`       | 0 – 50 vh, pleine largeur    | **(50 %, 25 %)** | `<a href="../nav/b/" target="_blank">`     | `/nav/b/` (titre `Nav B`)   |
+| `#zone-window-open` | 50 – 100 vh, pleine largeur  | **(50 %, 75 %)** | `<button>` → `window.open('../nav/c/')`    | `/nav/c/` (titre `Nav C`)   |
+
+Les deux chemins sont distincts côté navigateur distant (lien `target="_blank"` / popup `window.open`), d'où deux zones.
+
 ## Récapitulatif des dépendances
 
 | Flow                                | Page(s)                         | Dépend de                                                           |
@@ -103,6 +127,8 @@ On entre dans la séquence depuis `/` (bande du haut) ou directement par l'URL `
 | search-in-page                      | `/search/`                      | `needle phrase` × 3                                                 |
 | download-upload                     | `/upload/`, `/download/`        | input fichier plein écran à (50, 50) ; image plein écran à (50, 50) |
 | navigation                          | `/nav/a/`, `/nav/b/`, `/nav/c/` | titres `Nav A/B/C`, lien plein écran vers la suivante               |
+| à venir (dialogs JS)                | `/dialogs/`                     | 3 bandes à (50, 16), (50, 50), (50, 83) ; textes des dialogs ; titre = résultat |
+| à venir (nouvel onglet)             | `/new-tab/`, `/nav/b/`, `/nav/c/` | 2 bandes à (50, 25), (50, 75) ; titres `Nav B` / `Nav C`          |
 
 ## Arborescence
 
@@ -114,6 +140,8 @@ e2e-playground/
 ├── upload/index.html   # /upload/     upload
 ├── download/index.html # /download/   téléchargement
 ├── nav/{a,b,c}/index.html
+├── dialogs/index.html  # /dialogs/    alert / confirm / prompt
+├── new-tab/index.html  # /new-tab/    target="_blank" / window.open
 ├── assets/image.png    # 800×600, 4 quadrants colorés + disque central
 ├── .github/workflows/deploy.yml  # déploiement GitHub Pages
 └── README.md           # ce contrat
@@ -139,8 +167,6 @@ python3 -m http.server 8000
 ## Pour plus tard (couverture)
 
 - page longue pour le scroll et le pull-to-refresh ;
-- `target="_blank"` / `window.open` (nouvel onglet) ;
-- `alert` / `confirm` / `prompt` ;
 - types de champ variés (email, number, password, `<select>`) ;
 - liens `mailto:` / `tel:` vers une appli externe ;
 - vidéo avec son ;

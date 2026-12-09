@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr; /* 2 bandes égales : 0-50, 50-100 */
+    font-family: system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+  }
+  .band {
+    min-height: 0; width: 100%; margin: 0; border: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font: inherit; font-size: 8vw; font-weight: 700; text-decoration: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  #zone-blank { background: #1e5aa8; }
+  #zone-window-open { background: #e65100; }
+  .target { font-size: 5vw; font-weight: 400; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <a class="band" id="zone-blank" href="../nav/b/" target="_blank">target="_blank"<span class="target">→ Nav B</span></a>
+  <button class="band" id="zone-window-open" type="button">window.open()<span class="target">→ Nav C</span></button>
+<script>
+  document.getElementById('zone-window-open').addEventListener('click', function () {
+    window.open('../nav/c/');
+  });
+</script>
+</body>
+</html>

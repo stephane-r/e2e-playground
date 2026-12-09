@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogs</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    height: 100vh; height: 100dvh;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr; /* 3 bandes égales : 0-33, 33-66, 66-100 */
+    font-family: system-ui, -apple-system, sans-serif;
+    touch-action: manipulation;
+  }
+  /* Chaque bande est un bouton qui la remplit entièrement */
+  button {
+    min-height: 0; width: 100%; margin: 0; border: 0;
+    color: #fff; font: inherit; font-size: 8vw; font-weight: 700;
+    -webkit-user-select: none; user-select: none;
+  }
+  #zone-alert { background: #1e5aa8; }
+  #zone-confirm { background: #2e7d32; }
+  #zone-prompt { background: #8e24aa; }
+  .result { display: block; margin-top: 1vh; font-size: 4.5vw; font-weight: 400; }
+</style>
+</head>
+<body>
+  <button id="zone-alert" type="button">alert()<span class="result" id="result-alert"></span></button>
+  <button id="zone-confirm" type="button">confirm()<span class="result" id="result-confirm"></span></button>
+  <button id="zone-prompt" type="button">prompt()<span class="result" id="result-prompt"></span></button>
+<script>
+  // Le résultat de chaque dialog devient le titre de la page (vérifiable dans
+  // le panneau de debug) et s'affiche dans sa bande.
+  function show(id, text) {
+    document.title = text;
+    document.getElementById(id).textContent = text;
+  }
+  document.getElementById('zone-alert').addEventListener('click', function () {
+    alert('Alert from playground');
+    show('result-alert', 'Alert: closed');
+  });
+  document.getElementById('zone-confirm').addEventListener('click', function () {
+    show('result-confirm', 'Confirm: ' + confirm('Confirm from playground?'));
+  });
+  document.getElementById('zone-prompt').addEventListener('click', function () {
+    var value = prompt('Prompt from playground', 'default');
+    show('result-prompt', value === null ? 'Prompt: cancelled' : 'Prompt: ' + value);
+  });
+</script>
+</body>
+</html>
